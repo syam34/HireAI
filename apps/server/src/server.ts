@@ -1,8 +1,13 @@
 import app from "./app";
 import { env } from "./config";
+import { connectDatabase } from "./database/connect";
 
-const PORT = env.PORT;
+const startServer = async (): Promise<void> => {
+  await connectDatabase();
 
-app.listen(PORT, () => {
-  console.log(`🚀 HireAI Server running on http://localhost:${PORT}`);
-});
+  app.listen(env.PORT, () => {
+    console.log(`🚀 HireAI Server running on http://localhost:${env.PORT}`);
+  });
+};
+
+startServer();
